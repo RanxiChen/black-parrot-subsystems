@@ -130,6 +130,23 @@ module bp_axi_top
    , input [axi_id_width_p-1:0]                m_axi_rid_i
    , input                                     m_axi_rlast_i
    , input [1:0]                               m_axi_rresp_i
+`ifdef BP_FASE
+   , input logic fase_stop_fetch_i
+   , input logic fase_ext_itr_i
+   , input logic fase_regacc_rd_i
+   , input logic fase_regacc_wt_i
+   , input logic [4:0] fase_regacc_idx_i
+   , input logic [63:0] fase_regacc_wdata_i
+   , output logic [63:0] fase_regacc_rdata_o
+   , output logic fase_regacc_busy_o
+   , input logic fase_inst64_i
+   , input logic [31:0] fase_inst64_raw_i
+   , output logic fase_inst64_ready_o
+   , output logic fase_inst64_busy_o
+   , output logic fase_inited_o
+   , output logic [1:0] fase_priv_o
+   , output logic fase_fault_o
+`endif
    );
 
   `declare_bp_bedrock_if(paddr_width_p, lce_id_width_p, cce_id_width_p, did_width_p, lce_assoc_p);
@@ -184,6 +201,23 @@ module bp_axi_top
      ,.reset_i(core_reset_li)
 
      ,.my_did_i(my_did_li)
+`ifdef BP_FASE
+     ,.fase_stop_fetch_i(fase_stop_fetch_i)
+     ,.fase_ext_itr_i(fase_ext_itr_i)
+     ,.fase_regacc_rd_i(fase_regacc_rd_i)
+     ,.fase_regacc_wt_i(fase_regacc_wt_i)
+     ,.fase_regacc_idx_i(fase_regacc_idx_i)
+     ,.fase_regacc_wdata_i(fase_regacc_wdata_i)
+     ,.fase_regacc_rdata_o(fase_regacc_rdata_o)
+     ,.fase_regacc_busy_o(fase_regacc_busy_o)
+     ,.fase_inst64_i(fase_inst64_i)
+     ,.fase_inst64_raw_i(fase_inst64_raw_i)
+     ,.fase_inst64_ready_o(fase_inst64_ready_o)
+     ,.fase_inst64_busy_o(fase_inst64_busy_o)
+     ,.fase_inited_o(fase_inited_o)
+     ,.fase_priv_o(fase_priv_o)
+     ,.fase_fault_o(fase_fault_o)
+`endif
      ,.host_did_i(host_did_li)
 
      // Outgoing I/O
